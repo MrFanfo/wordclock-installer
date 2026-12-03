@@ -1,6 +1,6 @@
 {
   "name": "Word Clock",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "new_install_prompt_erase": true,
   "builds": [
     {
@@ -19,7 +19,7 @@
           "offset": 57344
         },
         {
-          "path": "wordclock-esp32-2.2.0-update.bin",
+          "path": "wordclock-esp32-2.2.1-update.bin",
           "offset": 65536
         }
       ]
@@ -40,7 +40,7 @@
           "offset": 57344
         },
         {
-          "path": "wordclock-esp32s2-2.2.0-update.bin",
+          "path": "wordclock-esp32s2-2.2.1-update.bin",
           "offset": 65536
         }
       ]
@@ -61,7 +61,7 @@
           "offset": 57344
         },
         {
-          "path": "wordclock-esp32s3-2.2.0-update.bin",
+          "path": "wordclock-esp32s3-2.2.1-update.bin",
           "offset": 65536
         }
       ]
@@ -82,7 +82,7 @@
           "offset": 57344
         },
         {
-          "path": "wordclock-esp32c3-2.2.0-update.bin",
+          "path": "wordclock-esp32c3-2.2.1-update.bin",
           "offset": 65536
         }
       ]
