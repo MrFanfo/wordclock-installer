@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Word Clock · Firmware installer</title>
+<link rel="icon" href="data:,">
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+:root{--ink:#1d1c1a;--mute:#6b6862;--line:#e6e2db;--acc:#c25a1c}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 24px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}
+h2{font-size:19px;margin:40px 0 10px;padding-top:24px;border-top:1px solid var(--line)}
+.lead{color:var(--mute);margin:0 0 28px}
+.install{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:8px 0 6px}
+.ver{color:var(--mute);font-size:14px}
+esp-web-install-button button,.btn{font:inherit;font-weight:600;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:12px 26px;cursor:pointer}
+.warn{color:#8a3b12;font-size:15px}
+ol{padding-left:22px;margin:8px 0}li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{white-space:nowrap}
+th{color:var(--mute);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+code{background:#f4f2ee;padding:1px 6px;border-radius:4px;font-size:14px}
+a{color:var(--acc)}
+.small{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body><main>
+<h1>Word Clock firmware</h1>
+<p class="lead">Install the clock's firmware straight from your browser. No software to install, nothing to compile.</p>
+
+<div class="install">
+  <esp-web-install-button manifest="manifest.json">
+    <button slot="activate">Install</button>
+    <span slot="unsupported" class="warn">Your browser can't do this. Open this page in Chrome or Edge on a computer.</span>
+    <span slot="not-allowed" class="warn">This page must be opened over https.</span>
+  </esp-web-install-button>
+  <span class="ver" id="ver"></span>
+</div>
+<p class="small">Works in Chrome and Edge on Windows, macOS, Linux and ChromeOS. Not in Safari, Firefox or on phones.</p>
+
+<h2>How to install</h2>
+<ol>
+  <li>Plug the board into your computer with a USB <b>data</b> cable (some cables only charge).</li>
+  <li>Click <b>Install</b> and pick the board's port from the list.</li>
+  <li>When asked, choose <b>Erase</b> for a new clock. Choose not to erase if you are reinstalling and want to keep its settings.</li>
+  <li>Wait about a minute until it says the installation is done, then unplug the board.</li>
+</ol>
+<p class="small">No port in the list, or the install doesn't start? Hold the board's <b>BOOT</b> button while you plug it in, then try again. That is needed on some ESP32-C3 and ESP32-S3 boards the first time.</p>
+
+<h2>First start</h2>
+<ol>
+  <li>Power the clock. It shows <b>SETUP</b> and opens a Wi-Fi network called <code>WordClock-Setup</code>.</li>
+  <li>Join it from your phone. The setup page opens by itself.</li>
+  <li>Pick your Wi-Fi, the language of your faceplate and your time zone, then save.</li>
+  <li>Open <code>http://wordclock.local</code> for every other setting: colours, night mode, animations, buttons, Home Assistant.</li>
+  <li>Wired the LEDs or buttons differently? Set the pins and the strip layout under <b>Wiring</b>, then use <b>Test all LEDs</b>.</li>
+</ol>
+
+<h2>Supported boards</h2>
+<p class="small">The installer recognises the chip by itself. Any board with one of these chips and at least 4 MB of flash works.</p>
+<table>
+  <tr><th>Chip</th><th>Example boards</th><th>Default pins (LED · buttons)</th></tr>
+  <tr><td>ESP32-C3</td><td>C3 SuperMini, DevKitM-1, XIAO ESP32C3</td><td>3 · 10, 20, 21</td></tr>
+  <tr><td>ESP32</td><td>ESP32 DevKit, WROOM-32, NodeMCU-32S, D1 mini ESP32</td><td>13 · 25, 26, 27</td></tr>
+  <tr><td>ESP32-S2</td><td>S2 mini, Saola-1</td><td>4 · 5, 6, 7</td></tr>
+  <tr><td>ESP32-S3</td><td>DevKitC-1, S3 Zero, S3 SuperMini, XIAO ESP32S3</td><td>4 · 5, 6, 7</td></tr>
+</table>
+<p class="small">Pins can be changed on the clock's web page under Wiring.</p>
+
+<h2>Updates and manual install</h2>
+<p>The clock's web page tells you when a new version is out and can install it over Wi-Fi. You can also download the files:</p>
+<table id="files"><tr><th>Chip</th><th>Update over Wi-Fi</th><th>Full image (USB)</th></tr></table>
+<p class="small">Update file: upload it on the clock's page under Device → Update firmware.
+Full image: flash at address <code>0x0</code>, for example <code>esptool.py write_flash 0x0 &lt;file&gt;</code>. It erases the clock's settings.</p>
+</main>
+<script>
+fetch('version.json').then(r => r.json()).then(v => {
+  document.getElementById('ver').textContent = 'Version ' + v.version;
+  const t = document.getElementById('files');
+  for (const [chip, upd] of Object.entries(v.files)) {
+    const full = upd.replace('-update.bin', '-install.bin');
+    t.insertAdjacentHTML('beforeend', '<tr><td>' + chip + '</td><td><a href="' + upd + '" download>' + upd +
+      '</a></td><td><a href="' + full + '" download>' + full + '</a></td></tr>');
+  }
+}).catch(() => {});
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "version": "2.2.0",
+  "files": {
+    "ESP32": "wordclock-esp32-2.2.0-update.bin",
+    "ESP32-S2": "wordclock-esp32s2-2.2.0-update.bin",
+    "ESP32-S3": "wordclock-esp32s3-2.2.0-update.bin",
+    "ESP32-C3": "wordclock-esp32c3-2.2.0-update.bin"
+  }
+}

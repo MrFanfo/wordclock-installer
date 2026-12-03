@@ -1,0 +1,91 @@
+{
+  "name": "Word Clock",
+  "version": "2.2.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "parts/esp32-bootloader.bin",
+          "offset": 4096
+        },
+        {
+          "path": "parts/esp32-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "path": "parts/boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "path": "wordclock-esp32-2.2.0-update.bin",
+          "offset": 65536
+        }
+      ]
+    },
+    {
+      "chipFamily": "ESP32-S2",
+      "parts": [
+        {
+          "path": "parts/esp32s2-bootloader.bin",
+          "offset": 4096
+        },
+        {
+          "path": "parts/esp32s2-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "path": "parts/boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "path": "wordclock-esp32s2-2.2.0-update.bin",
+          "offset": 65536
+        }
+      ]
+    },
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "parts/esp32s3-bootloader.bin",
+          "offset": 0
+        },
+        {
+          "path": "parts/esp32s3-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "path": "parts/boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "path": "wordclock-esp32s3-2.2.0-update.bin",
+          "offset": 65536
+        }
+      ]
+    },
+    {
+      "chipFamily": "ESP32-C3",
+      "parts": [
+        {
+          "path": "parts/esp32c3-bootloader.bin",
+          "offset": 0
+        },
+        {
+          "path": "parts/esp32c3-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "path": "parts/boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "path": "wordclock-esp32c3-2.2.0-update.bin",
+          "offset": 65536
+        }
+      ]
+    }
+  ]
+}
